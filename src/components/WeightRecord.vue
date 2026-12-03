@@ -13,7 +13,7 @@
             <table class="w-full">
                 <thead>
                     <tr class="bg-gray-100">
-                        <th class="text-start text-gray-400 text-xs py-4 px-5">動作名稱</th>
+                        <th class="text-start text-gray-400 text-xs py-4 px-5">動作名稱<img class="cursor-pointer" src="../assets/filter.png" alt="filter"></th>
                         <th class="text-start text-gray-400 text-xs py-4 px-5">肌群</th>
                         <th class="text-start text-gray-400 text-xs py-4 px-5">重量記錄</th>
                         <th class="text-start text-gray-400 text-xs py-4 px-5">上次紀錄</th>

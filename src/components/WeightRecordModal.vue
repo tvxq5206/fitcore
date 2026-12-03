@@ -69,7 +69,6 @@ function saveRecord(){
     isRepsInput.value = true
     return
    }
-    console.log('通過檢查')
     //換算kg, lbs
     const weightKg = unit.value === 'lbs' ? Math.round(weight.value * 0.4536 *10) /10 : weight.value
    //組成

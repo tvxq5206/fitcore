@@ -18,14 +18,13 @@
 </template>
 
 <script setup lang="ts">
-import { recipeBtns } from '@/services/RecipeServices';
-import RecipeCard from '@/components/RecipeCard.vue';
-const getRecipeBtns = recipeBtns;
-
 //打開recipe篩選modal
 //宣告ref
 import { ref } from 'vue';
 import RecipeModal from './RecipeModal.vue';
+import { recipeBtns } from '@/services/RecipeServices';
+import RecipeCard from '@/components/RecipeCard.vue';
+const getRecipeBtns = recipeBtns;
 
 const isRecipeFilterOpen = ref(false);
 function openRecipeFilter(){
