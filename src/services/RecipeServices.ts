@@ -1,7 +1,11 @@
 export const recipeBtns = ['全部', '減脂餐', '增肌餐', '早餐', '訓練前', '訓練後']
 
 type RecipeCategory = '減脂' | '增肌' | '維持'
-type MealType = '早餐' | '午餐' | '晚餐' | '點心' | '零食'
+type MealType = '早餐' | '午餐' | '晚餐' | '點心' | '訓練前' | '訓練後'
+type Calories = '300以下' | '300-500' | '500-700' | '700以上'
+
+export type RecipeFilterGroup = 'recipeCategory' | 'mealType' | 'calories'
+
 
 export interface RecipeDetail {
   recipeImg: string,
