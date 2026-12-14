@@ -12,17 +12,17 @@
         <button @click="openRecipeFilter" class="py-2.5 px-5 border border-gray-200 rounded-lg cursor-pointer font-medium">篩選條件</button>
     </div>
     <!--食譜卡片元件-->
-    <RecipeCard />
+    <RecipeCard :recipes="recipeFilter"/>
 </div>
-<RecipeModal v-if="isRecipeFilterOpen" @closeModal="isRecipeFilterOpen = false"/>
+<RecipeModal v-if="isRecipeFilterOpen" @closeModal="isRecipeFilterOpen = false" @select="handleSelectedRecipe"/>
 </template>
 
 <script setup lang="ts">
 //打開recipe篩選modal
 //宣告ref
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import RecipeModal from './RecipeModal.vue';
-import { recipeBtns } from '@/services/RecipeServices';
+import { recipeBtns, RecipeFilterGroup, recipes } from '@/services/RecipeServices';
 import RecipeCard from '@/components/RecipeCard.vue';
 const getRecipeBtns = recipeBtns;
 
@@ -30,5 +30,25 @@ const isRecipeFilterOpen = ref(false);
 function openRecipeFilter(){
    isRecipeFilterOpen.value = true;   
 }
+
+//單選過濾食譜
+const selectedRecipe = ref({
+   recipeCategory: '',
+   mealType: '',
+   calories: ''   
+})
+
+//處理Recipe Modal傳進來的資料
+function handleSelectedRecipe(group: RecipeFilterGroup, value: string){
+    selectedRecipe.value[group] = value
+}
+
+//篩選食譜
+const recipeFilter = computed(() => 
+ recipes.filter((recipe) => 
+ (selectedRecipe.value.recipeCategory === '' || recipe.category === selectedRecipe.value.recipeCategory) &&
+ (selectedRecipe.value.mealType === '' || recipe.meal === selectedRecipe.value.mealType)
+))
+//cal篩選似乎要不一樣，明天從篩選跟recipe card(props父傳子)開始寫
 
 </script>
