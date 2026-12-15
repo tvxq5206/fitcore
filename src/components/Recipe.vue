@@ -5,9 +5,6 @@
         <h2 class="section-title text-6xl font-bold leading-none mt-4">吃得對，<br>練出成果</h2>
         <p class="section-intro text-base text-[#5c5b56] mt-4 max-w-480px">每道食譜都附有完整巨量營養素分析，依照減脂、增肌、維持目標分類。</p>
     </div>
-    <div class="recipe-tabs flex gap-2 mb-10 font-medium text-sm">
-        <button v-for="recipeBtn in getRecipeBtns" class="py-2 px-5 rounded-3xl border border-gray-200 cursor-pointer hover:bg-black hover:text-[#c8f135]">{{ recipeBtn }}</button>
-    </div>
     <div class="flex justify-end mb-8">
         <button @click="openRecipeFilter" class="py-2.5 px-5 border border-gray-200 rounded-lg cursor-pointer font-medium">篩選條件</button>
     </div>
@@ -47,8 +44,18 @@ function handleSelectedRecipe(group: RecipeFilterGroup, value: string){
 const recipeFilter = computed(() => 
  recipes.filter((recipe) => 
  (selectedRecipe.value.recipeCategory === '' || recipe.category === selectedRecipe.value.recipeCategory) &&
- (selectedRecipe.value.mealType === '' || recipe.meal === selectedRecipe.value.mealType)
+ (selectedRecipe.value.mealType === '' || recipe.meal === selectedRecipe.value.mealType) &&
+ (selectedRecipe.value.calories === '' || matchCal(recipe.cal, selectedRecipe.value.calories))
 ))
 //cal篩選似乎要不一樣，明天從篩選跟recipe card(props父傳子)開始寫
+
+//卡路里篩選關卡
+function matchCal(calories: number, range: string) {
+   if(range === '300以下') return calories < 300
+   if(range === '300-500') return calories >= 300 && calories < 500
+   if(range === '500-700') return calories >= 500 && calories < 700
+   if(range === '700以上') return calories >= 700
+   return false
+}
 
 </script>

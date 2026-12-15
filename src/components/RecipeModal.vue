@@ -48,8 +48,6 @@ function closeRecipeFilter(){
 }
 
 function selectRecipeChip(group: RecipeFilterGroup, value: string){
-  console.log('點到:', group, value);
-  
   emit('select', group, value)
 }
 
