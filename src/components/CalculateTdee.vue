@@ -8,35 +8,35 @@
         </div>
         <div class="flex flex-col items-start mt-8 p-8 bg-black rounded-xl border border-blue-100 text-center">
             <div class="text-sm text-[#ffffff80] font-medium">每日總消耗熱量（TDEE）</div>
-            <div class="text-7xl font-black text-[#c8f135]">{{ tdee }}</div>
+            <div class="text-7xl font-black text-[#c8f135]">{{ result?.tdee ?? '—' }}</div>
             <div class="text-[#ffffff80] text-base font-normal">大卡/天（中等活動量）</div>
         </div>
         <div class="tdee-goals-grid grid grid-cols-2 gap-4">
             <div class="tdee-goals-card">
                 <div class="bg-[#f2f2f0] rounded-xl border border-[#e0dfd8] p-5">
                 <p class="text-sm text-[#9a9991] font-medium">減脂目標</p>
-                <h2 class="text-3xl font-black text-[#e03e3e]">{{ bmr }}</h2>
+                <h2 class="text-3xl font-black text-[#e03e3e]">{{ result?.cut ?? '—' }}</h2>
                 <span class="text-[#5c5b56] font-normal">−500 kcal / 天</span>
                 </div>
             </div>    
             <div class="tdee-goals-card">
                 <div class="bg-[#f2f2f0] rounded-xl border border-[#e0dfd8] p-5">
                 <p class="text-sm text-[#9a9991] font-medium">增肌目標</p>
-                <h2 class="text-3xl font-black text-[#3B6D11]">{{ bmr }}</h2>
+                <h2 class="text-3xl font-black text-[#3B6D11]">{{ result?.bulk ?? '—' }}</h2>
                 <span class="text-[#5c5b56] font-normal">＋250 kcal / 天</span>
                 </div>
             </div>
             <div class="tdee-goals-card">
                 <div class="bg-[#f2f2f0] rounded-xl border border-[#e0dfd8] p-5">
                 <p class="text-sm text-[#9a9991] font-medium">基礎代謝率 BMR</p>
-                <h2 class="text-3xl font-black">{{ bmr }}</h2>
+                <h2 class="text-3xl font-black">{{ result?.bmr ?? '—' }}</h2>
                 <span class="text-[#5c5b56] font-normal">靜息狀態消耗</span>
                 </div>
             </div>
             <div class="tdee-goals-card">
                 <div class="bg-[#f2f2f0] rounded-xl border border-[#e0dfd8] p-5">
                 <p class="text-sm text-[#9a9991] font-medium">活動消耗</p>
-                <h2 class="text-3xl font-black">{{ bmr }}</h2>
+                <h2 class="text-3xl font-black">{{ result?.activity ?? '—' }}</h2>
                 <span class="text-[#5c5b56] font-normal">運動 + 日常活動</span>
                 </div>
             </div>
@@ -54,17 +54,17 @@
             </div>
             <div>
                 <label class="text-sm font-semibold text-gray-600 mb-2">年齡</label>
-                <input type="text" placeholder="請輸入年齡" v-model="age" @blur="ageTouched = true" class="w-full bg-white py-3 px-4 border border-gray-300 rounded-lg">
+                <input type="number" placeholder="請輸入年齡" v-model.number="age" @blur="ageTouched = true" class="w-full bg-white py-3 px-4 border border-gray-300 rounded-lg">
                 <p v-if="ageTouched && !age" class="text-red-500 text-xs mt-1 italic">*請輸入年齡</p>
             </div>
             <div>
                 <label class="text-sm font-semibold text-gray-600 mb-2">身高（CM）</label>
-                <input type="text" placeholder="請輸入身高（公分）" v-model="height" @blur="heightTouched = true" class="w-full bg-white py-3 px-4 border border-gray-300 rounded-lg">
+                <input type="number" placeholder="請輸入身高（公分）" v-model.number="height" @blur="heightTouched = true" class="w-full bg-white py-3 px-4 border border-gray-300 rounded-lg">
                 <p v-if="heightTouched && !height" class="text-red-500 text-xs mt-1 italic">請輸入身高（公分）</p>
             </div>
             <div>
                 <label class="text-sm font-semibold text-gray-600 mb-2">體重（KG）</label>
-                <input type="text" placeholder="請輸入體重（公斤）" v-model="weight" @blur="weightTouched = true" class="w-full bg-white py-3 px-4 border border-gray-300 rounded-lg">
+                <input type="number" placeholder="請輸入體重（公斤）" v-model.number="weight" @blur="weightTouched = true" class="w-full bg-white py-3 px-4 border border-gray-300 rounded-lg">
                 <p v-if="weightTouched && !weight" class="text-red-500 text-xs mt-1 italic">請輸入體重（公斤）</p>
             </div>
          </div>
@@ -82,25 +82,27 @@
                 <option value="">減脂</option>
             </select>
          </div>
-         <div>
-            <button class="w-full bg-black text-[#c8f135] rounded-lg p-3.5 cursor-pointer">立即計算</button>
+         <div class="grid grid-flow-col gap-4">
+            <button class="w-full bg-black text-[#c8f135] rounded-lg p-3.5 cursor-pointer" @click="calculateTdee">立即計算</button>
+            <button class="w-full bg-gray-100 border text-black rounded-lg p-3.5 cursor-pointer" @click="removeAll">清除</button>
          </div>
     </div>
 </div>
 
 </template>
 
-<script setup>
-import { ref, computed } from 'vue';
+<script setup lang="ts">
+import { ref } from 'vue';
 
 const gender = ref('female');
-const age = ref('');
-const height = ref('');
-const weight = ref('');
-const selectedActivity = ref('1.2');
+const age = ref<number | null>(null);;
+const height = ref<number | null>(null);;
+const weight = ref<number | null>(null);;
+const selectedActivity = ref(1.2);
 const ageTouched = ref(false);
 const weightTouched = ref(false);
 const heightTouched = ref(false);
+const result = ref<{ bmr: number, tdee: number, cut: number, bulk: number, activity: number } | null>(null)
 
 const activityOptions = [
     { label: '身體活動趨於靜態（幾乎不運動）', value: 1.2 },
@@ -110,39 +112,44 @@ const activityOptions = [
     { label: '身體活動程度激烈（長時間運動或體力勞動工作）', value: 1.9 },
 ];
 
-const bmr = computed(() => {
-    if(height.value > 0 && weight.value > 0){
-       const baseBmr = 10 * weight.value + 6.25 * height.value - 5 * age.value;
-       if(gender.value === 'male'){
-        return baseBmr + 5;
-       } else {
-        return baseBmr - 161;
-       }
-    }
-    return 0;
-});
+//計算函式
+function calculateTdee() {
+// 1. 檢查：有沒填的 → 打開三個 touched、return
+if(age.value === null || height.value === null || weight.value === null){
+    ageTouched.value = true
+    heightTouched.value = true
+    weightTouched.value = true
+    return
+}
+// 2. 計算 bmr、tdee
+//bmr計算
+const baseBmr = 10 * weight.value + 6.25 * height.value - 5 * age.value
+const bmr = gender.value === 'male' ? baseBmr + 5 : baseBmr - 161
+const tdee = Math.round(bmr * selectedActivity.value)
+const cut = tdee - 500
+const bulk = tdee + 250
+const activity = tdee - bmr
+// 3. 把結果存進 result
+result.value = { 
+    bmr: bmr, 
+    tdee: tdee,
+    cut: cut,
+    bulk: bulk,
+    activity: activity
+ }
+}
 
-const tdee = computed(() => {
-    return Math.round(bmr.value * selectedActivity.value);
-});
-
-const isAgeNum = computed(() => {
-    return age.value;
-})
-
+//清除全部紀錄
 const removeAll = () => {
-    age.value = '';
-    weight.value = '';
-    height.value = '';
+    age.value = null;
+    weight.value = null;
+    height.value = null;
     selectedActivity.value = 1.2;
     gender.value = 'female';
     ageTouched.value = false;
     heightTouched.value = false;
     weightTouched.value = false;
+    result.value = null
 };
 
 </script>
-
-<style>
-
-</style>

@@ -79,7 +79,6 @@ function deleteWeightRecord(id: number){
 watch(records, (newRecords) => {
     //存資料到localStorage，watch監聽會自動儲存到localStorage
     localStorage.setItem('weightRecords', JSON.stringify(newRecords))
-    console.log('有變動，存檔！')
 }, { deep: true })
 
 //使顯示的日期格式化成方便閱讀的格式
