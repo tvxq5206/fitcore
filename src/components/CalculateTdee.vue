@@ -68,6 +68,7 @@
                 <label class="text-sm font-semibold text-gray-600 mb-2">體重（KG）</label>
                 <input type="number" placeholder="請輸入體重（公斤）" v-model.number="weight" @blur="weightTouched = true" class="w-full bg-white py-3 px-4 border border-gray-300 rounded-lg">
                 <p v-if="weightTouched && !weight" class="text-red-500 text-xs mt-1 italic">*請輸入體重（公斤）</p>
+                <p v-if="weightRangeErr" class="text-red-500 text-xs mt-1 italic">*體重超出範圍</p>
             </div>
          </div>
          <div class="mb-5">
@@ -90,7 +91,7 @@
          </div>
     </div>
 </div>
-
+<!--下次第一件事：目標 select 接 v-model-->
 </template>
 
 <script setup lang="ts">
@@ -105,6 +106,7 @@ const ageTouched = ref(false);
 const weightTouched = ref(false);
 const heightTouched = ref(false);
 const ageRangeErr = ref(false);
+const weightRangeErr = ref(false);
 const heightRangeErr = ref(false);
 const result = ref<{ bmr: number, tdee: number, cut: number, bulk: number, activity: number, activityLabel: string } | null>(null)
 
@@ -125,17 +127,14 @@ if(age.value === null || height.value === null || weight.value === null){
     weightTouched.value = true
     return
 }
-// 檢查：年齡在正常範圍內的數字
-if(age.value > 100 || age.value < 0) {
-    ageRangeErr.value = true
+// 年齡、身高和體重的檢查關卡
+ageRangeErr.value = age.value < 1 || age.value > 100
+heightRangeErr.value = height.value < 50 || height.value > 200
+weightRangeErr.value = weight.value < 40 || weight.value > 500
+if(ageRangeErr.value || heightRangeErr.value || weightRangeErr.value){
     return
 }
-// 檢查：身高在正常範圍內的數字
-if(height.value > 200 || height.value < 0){
-    heightRangeErr.value = true
-    return
-}
-// 下一步寫：年齡和身高的檢查關卡
+
 // 2. 計算 bmr、tdee
 //bmr計算
 const baseBmr = Math.round(10 * weight.value + 6.25 * height.value - 5 * age.value)
