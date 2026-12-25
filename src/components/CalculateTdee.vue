@@ -12,21 +12,21 @@
             <div class="text-[#ffffff80] text-base font-normal">大卡/天 {{ result?.activityLabel ?? '—' }}</div>
         </div>
         <div class="tdee-goals-grid grid grid-cols-2 gap-4">
-            <div class="tdee-goals-card">
+            <div :class="{ 'ring-2 ring-[#e03e3e] rounded-xl' : result?.goal === 'cut' }" class="tdee-goals-card">
                 <div class="bg-[#f2f2f0] rounded-xl border border-[#e0dfd8] p-5">
                 <p class="text-sm text-[#9a9991] font-medium">減脂目標</p>
                 <h2 class="text-3xl font-black text-[#e03e3e]">{{ result?.cut ?? '—' }}</h2>
                 <span class="text-[#5c5b56] font-normal">−500 kcal / 天</span>
                 </div>
             </div>    
-            <div class="tdee-goals-card">
+            <div :class="{ 'ring-2 ring-[#3B6D11] rounded-xl' : result?.goal === 'bulk' }" class="tdee-goals-card">
                 <div class="bg-[#f2f2f0] rounded-xl border border-[#e0dfd8] p-5">
                 <p class="text-sm text-[#9a9991] font-medium">增肌目標</p>
                 <h2 class="text-3xl font-black text-[#3B6D11]">{{ result?.bulk ?? '—' }}</h2>
                 <span class="text-[#5c5b56] font-normal">＋250 kcal / 天</span>
                 </div>
             </div>
-            <div class="tdee-goals-card">
+            <div :class="{ 'ring-2 ring-black rounded-xl' : result?.goal === 'maintain' }" class="tdee-goals-card">
                 <div class="bg-[#f2f2f0] rounded-xl border border-[#e0dfd8] p-5">
                 <p class="text-sm text-[#9a9991] font-medium">基礎代謝率 BMR</p>
                 <h2 class="text-3xl font-black">{{ result?.bmr ?? '—' }}</h2>
@@ -79,10 +79,10 @@
          </div>
          <div class="mb-5">
             <label class="text-sm font-semibold text-gray-600 mb-2">目標</label>
-            <select name="" id="" class="w-full rounded-lg outline-solid bg-white outline-indigo-200 py-3 px-4">
-                <option value="">增肌</option>
-                <option value="">維持體重</option>
-                <option value="">減脂</option>
+            <select v-model="goal" name="" id="" class="w-full rounded-lg outline-solid bg-white outline-indigo-200 py-3 px-4">
+                <option value="bulk">增肌</option>
+                <option value="maintain">維持體重</option>
+                <option value="cut">減脂</option>
             </select>
          </div>
          <div class="grid grid-flow-col gap-4">
@@ -108,7 +108,8 @@ const heightTouched = ref(false);
 const ageRangeErr = ref(false);
 const weightRangeErr = ref(false);
 const heightRangeErr = ref(false);
-const result = ref<{ bmr: number, tdee: number, cut: number, bulk: number, activity: number, activityLabel: string } | null>(null)
+const result = ref<{ bmr: number, tdee: number, cut: number, bulk: number, activity: number, activityLabel: string, goal: 'cut' | 'maintain' | 'bulk' } | null>(null)
+const goal = ref<'cut' | 'maintain' | 'bulk'>('maintain')
 
 const activityOptions = [
     { label: '身體活動趨於靜態（幾乎不運動）',shortVer: '零活動量', value: 1.2 },
@@ -152,7 +153,8 @@ result.value = {
     cut: cut,
     bulk: bulk,
     activity: activity,
-    activityLabel: activityLabel
+    activityLabel: activityLabel,
+    goal: goal.value
  }
 }
 
