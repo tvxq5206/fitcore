@@ -6,7 +6,7 @@
             <p class="text-base text-[#5c5b56] mt-4 max-w-480px">追蹤每個動作的個人最佳紀錄，見證你的力量成長曲線。</p>
         </div>
         <div class="weight-mid-sec flex justify-between mt-10 mb-10">
-            <p class="text-gray-600 text-sm">共 {{ weightRecords.length }} 個動作紀錄</p>
+            <p class="text-gray-600 text-sm">共 {{ records.length }} 個動作紀錄</p>
             <button class="px-6 py-3 bg-black text-[#c8f135] text-base rounded-lg cursor-pointer" @click="openWeightRecord">+ 新增紀錄</button>
         </div>
         <div class="weight-table border border-gray-200 overflow-hidden rounded-xl mb-12">
@@ -47,15 +47,31 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import WeightRecordModal from './WeightRecordModal.vue';
 import { weightRecords, type WeightRecord } from '../services/WeightRecordServices';
+
+//宣告選擇動作名稱的值
+const selectedMotion = ref('')
 
 //讀取localStorage
 const saved = localStorage.getItem('weightRecords')
 const records = ref<WeightRecord[]>(
     saved ? JSON.parse(saved) : weightRecords
 )
+
+//計算選到的動作
+const motionOptions = computed(() => {
+//篩選動作名稱
+const chosenMotion = records.value.map((record) => record.motion)
+console.log(chosenMotion);
+//去掉重複
+const notRedundantMotion = new Set(chosenMotion)
+console.log(notRedundantMotion);
+return [...notRedundantMotion]
+})
+console.log(motionOptions.value)
+//做動作下拉選單，v-model 綁 selectedMotion
 
 const isWeightRecordOpen = ref(false);
 function openWeightRecord(){

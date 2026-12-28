@@ -42,7 +42,8 @@
             </div>
             </div>
     </div>
-    <div class="bg-gray-100 w-full rounded-2xl shadow-xl p-8 mb-5">
+    <form @submit.prevent="calculateTdee">
+          <div class="bg-gray-100 w-full rounded-2xl shadow-xl p-8 mb-5">
         <h1 class="text-2xl font-bold text-gray-800 mb-6">計算你的TDEE</h1>
          <div class="info grid grid-flow-col grid-rows-2 gap-4">
             <div>
@@ -86,10 +87,11 @@
             </select>
          </div>
          <div class="grid grid-flow-col gap-4">
-            <button class="w-full bg-black text-[#c8f135] rounded-lg p-3.5 cursor-pointer" @click="calculateTdee">立即計算</button>
-            <button class="w-full bg-gray-100 border text-black rounded-lg p-3.5 cursor-pointer" @click="removeAll">清除</button>
+            <button type="submit" class="w-full bg-black text-[#c8f135] rounded-lg p-3.5 cursor-pointer">立即計算</button>
+            <button type="button" class="w-full bg-gray-100 border text-black rounded-lg p-3.5 cursor-pointer" @click="removeAll">清除</button>
          </div>
-    </div>
+    </div>  
+    </form>
 </div>
 <!--下次第一件事：目標 select 接 v-model-->
 </template>
