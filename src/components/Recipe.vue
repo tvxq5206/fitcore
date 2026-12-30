@@ -47,7 +47,6 @@ const recipeFilter = computed(() =>
  (selectedRecipe.value.mealType === '' || recipe.meal === selectedRecipe.value.mealType) &&
  (selectedRecipe.value.calories === '' || matchCal(recipe.cal, selectedRecipe.value.calories))
 ))
-//cal篩選似乎要不一樣，明天從篩選跟recipe card(props父傳子)開始寫
 
 //卡路里篩選關卡
 function matchCal(calories: number, range: string) {

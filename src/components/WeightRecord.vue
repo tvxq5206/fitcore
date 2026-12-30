@@ -13,7 +13,10 @@
             <table class="w-full">
                 <thead>
                     <tr class="bg-gray-100">
-                        <th class="text-start text-gray-400 text-xs py-4 px-5">動作名稱<img class="cursor-pointer" src="../assets/filter.png" alt="filter"></th>
+                        <th class="text-start text-gray-400 text-xs py-4 px-5">動作名稱<select v-model="selectedMotion">
+                            <option value="">全部動作</option>
+                            <option  v-for="motion in motionOptions" :key="motion" :value="motion">{{ motion }}</option>
+                        </select></th>
                         <th class="text-start text-gray-400 text-xs py-4 px-5">肌群</th>
                         <th class="text-start text-gray-400 text-xs py-4 px-5">重量記錄</th>
                         <th class="text-start text-gray-400 text-xs py-4 px-5">上次紀錄</th>
@@ -25,7 +28,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr v-for="weightRecord in records" :key="weightRecord.id" class="hover:bg-gray-100">
+                    <tr v-for="weightRecord in filteredMotion" :key="weightRecord.id" class="hover:bg-gray-100">
                         <td class="py-4 px-5 text-sm border-t-1 border-gray-100"><strong>{{ weightRecord.motion }}</strong></td>
                         <td class="py-4 px-5 border-t-1 border-gray-100"><span class="text-sm font-bold rounded-2xl py-0.75 px-2.5 bg-[#c8f13526] text-[#9fbf1a]">{{ weightRecord.muscleGroup }}</span></td>
                         <td class="py-4 px-5 border-t-1 border-gray-100"><span class="text-normal">{{ weightRecord.weightKg }} kg</span></td>
@@ -64,14 +67,19 @@ const records = ref<WeightRecord[]>(
 const motionOptions = computed(() => {
 //篩選動作名稱
 const chosenMotion = records.value.map((record) => record.motion)
-console.log(chosenMotion);
 //去掉重複
 const notRedundantMotion = new Set(chosenMotion)
-console.log(notRedundantMotion);
 return [...notRedundantMotion]
 })
-console.log(motionOptions.value)
-//做動作下拉選單，v-model 綁 selectedMotion
+
+//算出動作篩選後的陣列
+const filteredMotion = computed(() => 
+    records.value.filter((record) => 
+  (selectedMotion.value === '' || selectedMotion.value === record.motion)
+  
+))
+console.log(records);
+
 
 const isWeightRecordOpen = ref(false);
 function openWeightRecord(){
